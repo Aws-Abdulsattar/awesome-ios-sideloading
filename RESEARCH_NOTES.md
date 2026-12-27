@@ -463,6 +463,8 @@ Back to [README](README.md).
 
 ## Signa review (25 December 2026)
 
+The following information was supplied by the project's maintainer; no independent security audit or physical-device testing was performed for this catalog entry.
+
 - [Signa](https://github.com/zwsn/Signa) (GPL-3.0, SwiftUI, iOS 17.0+) and its companion manifest worker [signa-ota-worker](https://github.com/zwsn/signa-ota-worker) (MIT, TypeScript/Cloudflare Workers) provide on-device IPA signing and local-loopback OTA installation without relying on `backloop.dev`.
 - Latest release at submission time: [v0.3.0](https://github.com/zwsn/Signa/releases/tag/v0.3.0) (`Signa-0.3.0.ipa`, `26,539,185` bytes, SHA-256 `fed998ea6f2102c5a0794b25076bb471c783e12db0d47c6cc659e6f34fdfaf11`). Release IPAs are manually built and unsigned (an initial bootstrap signer is required), with no GitHub Actions build provenance attestations yet.
 - Trust boundaries: signing runs locally via `zsign` and OpenSSL 3; `.p12` private keys and passwords are stored in the iOS Keychain (never in Files-shared `Library/` or `Signed/` folders); the local `127.0.0.1` loopback HTTP server serves the signed IPA on-device while the stateless HTTPS worker (`https://signa-ota.udidsign.com` by default, replaceable with a self-hosted `signa-ota-worker` deployment) only returns a `manifest.plist` pointing back to `127.0.0.1`. Source feeds require HTTPS and reject cross-origin redirects; the pre-seeded official source (`https://udidsign.com/repo/signa.json`) is removable.
